@@ -1,4 +1,4 @@
-﻿# Project Metadata
+# Project Metadata
 
 - Suggested GitHub repository name: `snp-automate-2023-polishing-simulation`
 - Original project: `https://github.com/ros-industrial-consortium/snp_automate_2023`

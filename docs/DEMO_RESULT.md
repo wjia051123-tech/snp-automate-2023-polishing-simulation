@@ -1,4 +1,4 @@
-﻿# Demo Result
+# Demo Result
 
 As of **August 19, 2026**, the following workflow was run and verified:
 

@@ -1,4 +1,4 @@
-﻿# Complete Workflow and Runbook
+# Complete Workflow and Runbook
 
 > This handover document records the project goal, software components, repository layout, startup procedure, scan reconstruction, tool-path planning, motion planning, execution modes, result inspection, troubleshooting, and cleanup steps.
 

@@ -1,4 +1,4 @@
-﻿> **Handover note:** The content below is the upstream project's original Docker documentation, kept for reference. For this handover project, start from the repository root README and `docker/compose.sim.yml`; the image is `ghcr.io/ros-industrial-consortium/snp_automate_2023:jazzy-master`.
+> **Handover note:** The content below is the upstream project's original Docker documentation, kept for reference. For this handover project, start from the repository root README and `docker/compose.sim.yml`; the image is `ghcr.io/ros-industrial-consortium/snp_automate_2023:jazzy-master`.
 
 # SNP Automate 2023 Docker
 

@@ -1,4 +1,4 @@
-﻿# Quick Run Guide
+# Quick Run Guide
 
 ## 1. Start the Simulation
 

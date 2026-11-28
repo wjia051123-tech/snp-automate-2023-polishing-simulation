@@ -1,4 +1,4 @@
-﻿# SNP Automate 2023 Resource Ledger
+# SNP Automate 2023 Resource Ledger
 
 > This file records the simulation resources used by the original workstation and by this handover repository. Verify every path before running cleanup commands; do not copy destructive commands blindly.
 

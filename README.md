@@ -1,4 +1,4 @@
-﻿# SNP Automate 2023 Polishing Simulation
+# SNP Automate 2023 Polishing Simulation
 
 This repository is a reproducible handover and demonstration project for the **SNP Automate 2023 polishing workflow**. It uses ROS 2 Jazzy and Docker to simulate the complete process:
 
