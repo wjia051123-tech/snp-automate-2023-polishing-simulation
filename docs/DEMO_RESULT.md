@@ -1,13 +1,13 @@
-# Demo 结果
+﻿# Demo Result
 
-截至 **2026 年 8 月 19 日**，已实际运行并验证：
+As of **August 19, 2026**, the following workflow was run and verified:
 
-- Docker 中的 ROS 2 Jazzy 仿真环境启动；
-- RViz2 和 SNPApplication 启动；
-- 机器人扫描运动规划和扫描执行完成；
-- 工业重建完成并生成 `results_mesh.ply`；
-- TPP 区域选择和工具路径规划完成；
-- 抛光运动规划完成；
-- 在 bypass execution 仿真模式下执行了加工轨迹。
+- The ROS 2 Jazzy simulation environment started inside Docker.
+- RViz2 and SNPApplication started successfully.
+- Robot scanning motion planning and scan execution completed.
+- Industrial reconstruction completed and generated `results_mesh.ply`.
+- TPP region selection and tool-path planning completed.
+- Polishing motion planning completed.
+- The polishing trajectory was executed in bypass-execution simulation mode.
 
-注意：由于设置了 `SNP_BYPASS_EXECUTION=true`，最后的执行是软件仿真，不是实体 HC10 机器人动作。
+Because `SNP_BYPASS_EXECUTION=true`, the final execution was software simulation rather than motion of a physical HC10 robot.

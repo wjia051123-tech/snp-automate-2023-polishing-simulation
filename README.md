@@ -1,103 +1,150 @@
-# SNP Automate 2023 抛光仿真
+﻿# SNP Automate 2023 Polishing Simulation
 
-本仓库用于实现 **SNP Automate 2023 抛光仿真 Demo**。项目基于 ROS 2 Jazzy 和 Docker，在仿真模式下完成：
+This repository is a reproducible handover and demonstration project for the **SNP Automate 2023 polishing workflow**. It uses ROS 2 Jazzy and Docker to simulate the complete process:
 
-```text
-机器人扫描运动规划
-→ 仿真扫描执行
-→ 工业重建，生成 results_mesh.ply
-→ 在 RViz 中选择待加工区域
-→ 设置 TPP Start Point
-→ 生成工具路径
-→ 生成机器人运动规划
-→ 仿真执行抛光轨迹
-```
+~~~text
+Start the simulation workstation
+→ Plan robot scanning motion
+→ Execute the simulated scan
+→ Reconstruct the workpiece and generate results_mesh.ply
+→ Select the polishing region in RViz
+→ Set the TPP start point
+→ Generate tool paths
+→ Generate the robot motion plan
+→ Execute the simulated polishing trajectory
+~~~
 
-> 这是仿真 Demo，不连接真实机器人，也不会产生真实的抛光加工。
+> This is a simulation demo. It does not connect to a real robot and does not perform physical polishing.
 
-## 展示
+## Demo
 
-本项目的实际运行演示视频：
+The repository includes a looping GIF of the actual simulation run:
 
-![2026 年 8 月 21 日抛光仿真演示](docs/images/polishing_demo_2026-08-21.gif)
+![SNP Automate 2023 polishing simulation](docs/images/polishing_demo_2026-08-21.gif)
 
-完整 MP4 视频： [polishing_demo_2026-08-21.mp4](docs/videos/polishing_demo_2026-08-21.mp4)
+A complete MP4 recording is also available at [docs/videos/polishing_demo_2026-08-21.mp4](docs/videos/polishing_demo_2026-08-21.mp4).
 
-## 环境
+## Main Features
 
-- Ubuntu 24.04（WSL 2 可用）
-- ROS 2 Jazzy（本 Demo 不需要额外安装 ROS 2 Humble）
-- Docker / Docker Compose
-- 可用的图形显示转发（Ubuntu 桌面或 Windows WSLg）
-- Docker 镜像：`ghcr.io/ros-industrial-consortium/snp_automate_2023:jazzy-master`
+- Docker-based ROS 2 Jazzy environment.
+- Simulated Motoman HC10 workcell with simulated vision.
+- Robot scanning motion planning and scan execution.
+- Simulated industrial reconstruction with a generated PLY mesh.
+- RViz-based TPP region selection and tool-path generation.
+- Robot motion planning and two execution modes:
+  - a fast execution simulator for workflow validation;
+  - an optional ROS 2 Control mock-hardware mode that animates the virtual robot in RViz.
 
-## 快速启动
+## Requirements
 
-在 Ubuntu-24.04 WSL 中进入仓库目录：
+- Ubuntu 24.04, or Ubuntu 24.04 under WSL 2.
+- ROS 2 Jazzy-compatible Docker setup.
+- Docker Desktop with WSL 2 integration on Windows.
+- WSLg or another working graphical display-forwarding setup.
+- Docker image: ghcr.io/ros-industrial-consortium/snp_automate_2023:jazzy-master.
 
-```bash
+The Docker image contains the application and its ROS dependencies, so a separate host-side ROS 2 Humble installation is not required for the demonstrated workflow.
+
+## Quick Start
+
+Open Ubuntu-24.04 WSL, enter the repository, and start the simulation:
+
+~~~bash
 cd ~/snp-automate-2023-polishing-simulation
 chmod +x scripts/*.sh
 ./scripts/run_simulation.sh
-```
+~~~
 
-Windows 用户可以先进入 WSL：
+On Windows, enter WSL first:
 
-```powershell
+~~~powershell
 wsl.exe -d Ubuntu-24.04
-```
+~~~
 
-如果关闭了 RViz，重启整个 Demo：
+If RViz or the demo is closed, restart the existing simulation with:
 
-```bash
+~~~bash
 ./scripts/restart_demo.sh
-```
+~~~
 
-## 操作流程
+## Workflow
 
-详细的逐按钮流程见 [docs/RUN_GUIDE_CN.md](docs/RUN_GUIDE_CN.md)。核心步骤如下：
+1. Initialize the SNPApplication workflow.
+2. Approve scan-motion planning and scan execution.
+3. Wait for reconstruction to finish and confirm that runtime/snp_home/snp/meshes/results_mesh.ply exists.
+4. In RViz, draw a small continuous polygon on the reconstructed surface.
+5. Set the TPP **Start Point**.
+6. Click **Plan Tool Paths** and wait for `Plan Tool Paths -> SUCCESS`.
+7. Approve motion-plan generation and wait for `GenerateMotionPlanService -> SUCCESS`.
+8. Approve process-motion execution and observe the simulated trajectory.
 
-1. 在 SNPApplication 中执行初始化和扫描流程。
-2. 扫描完成后确认生成了 `runtime/snp_home/snp/meshes/results_mesh.ply`。
-3. 在 RViz 的 TPP/多边形工具中圈选待加工区域，并设置 **Start Point**。
-4. 点击 Plan Tool Paths，直到日志显示 `Plan Tool Paths -> SUCCESS`。
-5. Approve Motion Plan Generation，等待 `GenerateMotionPlanService -> SUCCESS`。
-6. Approve Process Motion Execution，观察仿真机器人执行轨迹。
+For the complete button-by-button procedure, see [docs/RUN_GUIDE.md](docs/RUN_GUIDE.md) and [docs/PROJECT_WORKFLOW.md](docs/PROJECT_WORKFLOW.md).
 
-## 目录说明
+## Execution Modes
 
-- `config/`：SNP、RViz、机器人和工具路径规划参数。
-- `launch/`：启动文件；`launch/test.launch.xml` 保留了本次仿真中用于改善初始关节状态的零位参数。
-- `meshes/`：原项目工作台、工具和扫描模型资源。
-- `runtime/snp_home/snp/meshes/results_mesh.ply`：本次仿真生成的重建模型。
-- `runtime/results_mesh_view.blend`：用于查看重建结果的 Blender 文件。
-- `docker/compose.sim.yml`：自包含仿真 Compose 配置。
-- `scripts/`：启动和重启脚本。
-- `docs/`：中文运行指南、故障排查、结果说明及资源清单。
+### Default workflow-validation mode
 
-## 清理本机资源
+The default Compose configuration starts the fast software execution simulator with:
 
-本仓库不会保存 Docker 镜像本身。镜像首次启动时会下载，约占用 13.6 GB；删除时请通过 Docker 删除容器和镜像，不要手动删除 Docker Desktop 的 WSL 虚拟磁盘：
+~~~yaml
+SNP_SIM_ROBOT: "true"
+SNP_SIM_VISION: "true"
+SNP_BYPASS_EXECUTION: "true"
+~~~
 
-```bash
+This mode is recommended for validating scanning, reconstruction, TPP, and motion-planning services. A successful execution request does not mean that a complete joint trajectory is being animated.
+
+### ROS 2 Control simulated-hardware mode
+
+To observe the virtual robot model follow the planned trajectory in RViz:
+
+~~~bash
+./scripts/run_ros2_control_simulation.sh
+~~~
+
+This overlays docker/compose.ros2_control.override.yml, sets SNP_BYPASS_EXECUTION=false, and starts the ROS 2 Control mock hardware, joint_trajectory_position_controller, and joint_state_broadcaster. The mode is still fully simulated and does not connect to a physical HC10.
+
+## Repository Structure
+
+- config/: SNP, RViz, robot, controller, and tool-path parameters.
+- docker/: Compose files and container configuration.
+- docs/: Run guides, troubleshooting notes, results, and resource records.
+- launch/: ROS 2 launch files.
+- meshes/: Workcell, tool, robot, and scan-model resources.
+- motoros2/: MotoROS2 simulation configuration.
+- runtime/: Container-mounted runtime files and generated results.
+- scripts/: Simulation startup and restart helpers.
+- urdf/: Robot and ros2_control descriptions.
+
+## Key Outputs
+
+~~~text
+runtime/snp_home/snp/meshes/results_mesh.ply
+runtime/results_mesh_view.blend
+~~~
+
+The PLY file is the simulated scan-reconstruction result. The Blender file is a convenient viewer for that mesh.
+
+## Cleanup
+
+The repository does not contain the Docker image itself. To remove only this demo's container and image after confirming they are no longer needed:
+
+~~~bash
 docker rm -f snp_automate_2023_sim
 docker image rm ghcr.io/ros-industrial-consortium/snp_automate_2023:jazzy-master
-```
+~~~
 
-完整路径记录见 [docs/SNP_DEMO_RESOURCE_LEDGER.md](docs/SNP_DEMO_RESOURCE_LEDGER.md)。
+Do not manually delete Docker Desktop's WSL virtual disk, and do not run broad commands such as docker system prune -a when other projects may be present.
 
-## 来源
+## Source and Scope
 
-原始项目：`ros-industrial-consortium/snp_automate_2023`。本仓库是实习交接副本，保留原项目许可证和源码，并补充了本次实际仿真运行的配置、结果和说明。
+The original application is [ros-industrial-consortium/snp_automate_2023](https://github.com/ros-industrial-consortium/snp_automate_2023). This repository keeps the original license and source layout while adding the tested simulation configuration, generated result, startup helpers, and handover documentation.
 
-## ROS 2 Control 模拟硬件模式
+Additional documentation:
 
-如需观察 RViz 中的虚拟机械臂按照规划轨迹运动，使用仓库提供的专用启动脚本：
-
-```bash
-./scripts/run_ros2_control_simulation.sh
-```
-
-该脚本通过 `docker/compose.ros2_control.override.yml` 将 `SNP_BYPASS_EXECUTION` 设置为 `false`，启动 `ros2_control_node`、`joint_trajectory_position_controller` 和 `joint_state_broadcaster`。该模式仍是虚拟仿真，不连接真实机器人。
-
-完整项目流程见 [docs/PROJECT_WORKFLOW_CN.md](docs/PROJECT_WORKFLOW_CN.md)。
+- [Complete workflow](docs/PROJECT_WORKFLOW.md)
+- [Upstream project README](docs/ORIGINAL_README.md)
+- [Quick run guide](docs/RUN_GUIDE.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Demo result](docs/DEMO_RESULT.md)
+- [Resource ledger](docs/SNP_DEMO_RESOURCE_LEDGER.md)

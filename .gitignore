@@ -1,4 +1,4 @@
-# Runtime logs and caches
+﻿# Runtime logs and caches
 runtime/snp_home/.ros/
 runtime/snp_home/.cache/
 runtime/snp_home/.config/
@@ -14,3 +14,4 @@ log/
 
 # GitHub Actions omitted from handover push unless workflow-scope token is available
 .github/workflows/
+runtime/snp_home/.rviz2/
